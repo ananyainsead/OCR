@@ -1,0 +1,12 @@
+streamlit
+pdf2image
+Pillow
+opencv-python
+numpy
+pandas
+openpyxl
+openai
+sqlalchemy
+Camelot
+tabula
+camelot-py[cv]

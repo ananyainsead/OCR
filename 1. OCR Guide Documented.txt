@@ -1,0 +1,77 @@
+OCR App Setup and Usage Guide
+
+1. Folder Structure
+After unzipping, the project folder should look like this:
+
+OCR_Check/
+│
+├── OCR_app3.py
+├── ocrp3v2.py (or ocrp3v4.py depending on version)
+├── poppler-26.02.0/
+│   └── Library/
+│       └── bin/
+│           ├── pdftoppm.exe
+│           ├── pdfinfo.exe
+│           └── other Poppler tools
+
+2. Prerequisites
+Install these before running the app:
+
+- Python 3.10–3.12
+  Download from https://www.python.org/downloads/
+  During installation, check “Add Python to PATH”.
+
+- Java JDK (needed for Tabula and Camelot)
+  Download from https://adoptium.net/ or Oracle JDK.
+  Install, then check with:
+      java -version
+  It should print a version number.
+
+- Poppler
+  Already included in the zip.
+  Ensure the executables (pdftoppm.exe, pdfinfo.exe) are inside poppler-26.02.0/Library/bin.
+
+3. Install All Required Python Libraries
+Open Command Prompt inside the project folder and run:
+
+pip install streamlit pdf2image Pillow opencv-python numpy pandas openpyxl openai pytesseract camelot-py[cv] pdfplumber sqlalchemy
+
+4. Running the App
+From the project folder:
+
+streamlit run OCR_app3.py
+
+or, if you want to run another version:
+
+streamlit run ocrp3v2.py
+
+5. Common Errors and Fixes
+- WinError 32 (file in use)
+  Cause: PDF file still open.
+  Fix: Close the file before deleting. Example:
+
+      pdf = pdfplumber.open(pdf_path)
+      # process PDF
+      pdf.close()
+      os.unlink(pdf_path)
+
+  Or use:
+
+      with pdfplumber.open(pdf_path) as pdf:
+          # process PDF
+          pass
+      os.unlink(pdf_path)
+
+- TabError (inconsistent tabs/spaces)
+  Fix: Use 4 spaces per indent consistently. Align pdf.close() with os.unlink(pdf_path).
+
+- ModuleNotFoundError
+  Fix: Install missing library using pip. Example:
+      pip install pdfplumber
+
+6. Notes for New Users
+- Always run commands inside the project folder.
+- Do not open PDFs in external viewers while the app is processing them.
+- If installation fails, check Python version (3.10–3.12 recommended).
+- Poppler executables must be inside poppler-26.02.0/Library/bin.
+- Java JDK must be installed and available in PATH for Tabula/Camelot to work.
